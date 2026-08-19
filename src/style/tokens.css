@@ -53,6 +53,11 @@
   --mint-rgb: 52 211 153;
   --mint: rgb(var(--mint-rgb));
   --cyan-rgb: 96 165 250;
+  /* Failure states. Deliberately not the accent: a form error tinted the same
+     purple as every link and button on the page reads as information, not as
+     something that went wrong. */
+  --rose-rgb: 251 113 133;
+  --rose: rgb(var(--rose-rgb));
 
   /* ── Elevation ────────────────────────────────────────────────────────── */
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
@@ -153,6 +158,9 @@
   --on-accent: #ffffff;
 
   --mint-rgb: 5 150 105;
+  /* Darkened for the light theme — rose-400 on white is roughly 2.4:1 and fails
+     AA outright. rose-700 clears 6:1. */
+  --rose-rgb: 190 18 60;
 
   --shadow-sm: 0 1px 2px rgb(16 16 30 / 0.06);
   --shadow-md: 0 8px 24px -8px rgb(16 16 30 / 0.14);

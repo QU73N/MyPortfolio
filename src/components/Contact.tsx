@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { site, socials } from '../config/site'
+import ContactForm from './ContactForm'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import '../style/Contact.css'
@@ -42,6 +43,17 @@ function Contact() {
               I&rsquo;ll reply within a day &mdash; usually much sooner.
             </p>
           </div>
+
+          <ContactForm />
+
+          {/*
+            The form is the primary path now. This row stays as the fallback for
+            anyone who would rather use their own client, and it is what the form's
+            error branch points at — so it must not be moved below the fold.
+          */}
+          <p className="contactOr">
+            <span>or email me directly</span>
+          </p>
 
           <div className="contactEmail">
             <a

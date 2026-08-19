@@ -1,0 +1,79 @@
+/* ── Skill globe ────────────────────────────────────────────────────────────
+ * The canvas is sized entirely by CSS; `SkillGlobe` mirrors the resulting box
+ * into the backing store via ResizeObserver. Nothing here sets pixel dimensions
+ * on the element itself — doing that in two places is how a canvas ends up
+ * stretched on a device-pixel-ratio the stylesheet never heard about.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+.globeWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  /* Square, so the sphere is never projected into an ellipse, and capped in both
+     directions: tall enough to read the labels at 320px, short enough that the
+     index underneath is still visible on a laptop without scrolling. */
+  max-width: clamp(17rem, 78vw, 27rem);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  /* Contains the paint so the canvas never triggers work outside its own box. */
+  contain: layout paint;
+}
+
+/*
+ * There is deliberately no glow behind the sphere.
+ *
+ * The previous version put a blurred accent radial-gradient here. It was the one
+ * element that made the whole section look machine-assembled — a purple haze
+ * behind a wireframe globe is the visual shorthand for "generated hero graphic".
+ * The canvas now carries its own structure (a still aperture ring, two great
+ * circles, hairline leaders), and against the page's existing gradient mesh that
+ * is enough to sit the sphere in the page without haloing it.
+ */
+
+.globeCanvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* The canvas is aria-hidden and drag-to-spin; letting a drag select the text
+     around it turns every spin into an accidental selection. */
+  user-select: none;
+  -webkit-user-select: none;
+  /* Vertical panning still scrolls the page, horizontal drag spins the sphere —
+     so the globe never traps a phone scroll. */
+  touch-action: pan-y;
+}
+
+/* Hint that the sphere is draggable, shown until the first pointer press. It is
+   aria-hidden with the rest of the decoration: "drag to spin" is meaningless
+   advice for anyone the canvas is already hidden from. */
+.globeHint {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  pointer-events: none;
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+
+.globeWrap[data-touched] .globeHint {
+  opacity: 0;
+}
+
+/* No drag affordance when the sphere is a still image. */
+@media (prefers-reduced-motion: reduce) {
+  .globeHint {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .globeWrap {
+    max-width: 15rem;
+  }
+}

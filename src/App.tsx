@@ -3,6 +3,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
+import Services from './components/Services'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
@@ -21,6 +22,9 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        {/* Proof before offer: Services asks the visitor to consider terms, which
+            only lands once Projects has given them a reason to. */}
+        <Services />
         <Contact />
       </main>
 

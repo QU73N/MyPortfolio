@@ -1,4 +1,4 @@
-import { projects, type Project } from '../data/projects'
+import { projects, type CaseStudy, type Project } from '../data/projects'
 import Icon from './Icon'
 import Picture from './Picture'
 import Reveal from './Reveal'
@@ -10,6 +10,77 @@ import '../style/Projects.css'
  */
 function hostOf(project: Project) {
   return new URL(project.live ?? project.github).host
+}
+
+/**
+ * The long-form write-up, collapsed behind a native `<details>`.
+ *
+ * `<details>`/`<summary>` rather than a `useState` toggle: the browser already gives
+ * this the correct role, the correct `aria-expanded`, Enter and Space handling, and
+ * in-page find-on-page expansion — all of which a hand-rolled button would have to
+ * reimplement and would get subtly wrong. It also means the content is present and
+ * openable even if the JavaScript never runs.
+ *
+ * Every optional field is guarded, so an absent one renders no heading rather than
+ * an empty one. See the note at the foot of `data/projects.ts`.
+ */
+function CaseStudyDetails({ study, title }: { study: CaseStudy; title: string }) {
+  return (
+    <details className="caseStudy">
+      <summary className="caseToggle">
+        {/*
+          The flex layout is on an inner span rather than the <summary> itself.
+          `display: flex` on a summary element has a history of breaking the
+          disclosure toggle outright in WebKit, and there is nothing to gain by
+          finding out which versions still do.
+
+          The label names the project, so an assistive-tech user listing the page's
+          controls can tell two "Read the case study" toggles apart.
+        */}
+        <span className="caseToggleInner">
+          Read the case study<span className="srOnly"> for {title}</span>
+          <Icon name="chevronDown" size={16} className="caseChevron" />
+        </span>
+      </summary>
+
+      <div className="caseBody">
+        {/* h4: the card's own title is the h3 above it. */}
+        <h4 className="caseHeading">The problem</h4>
+        <p className="caseText">{study.problem}</p>
+
+        <h4 className="caseHeading">Decisions</h4>
+        <ul className="caseDecisions">
+          {study.decisions.map((decision) => (
+            <li key={decision.title}>
+              <p className="caseDecisionTitle">{decision.title}</p>
+              <p className="caseText">{decision.detail}</p>
+            </li>
+          ))}
+        </ul>
+
+        {study.challenge && (
+          <>
+            <h4 className="caseHeading">The hard part</h4>
+            <p className="caseText">{study.challenge}</p>
+          </>
+        )}
+
+        {study.outcomes && study.outcomes.length > 0 && (
+          <>
+            <h4 className="caseHeading">Results</h4>
+            <ul className="caseOutcomes">
+              {study.outcomes.map((outcome) => (
+                <li key={outcome}>
+                  <Icon name="check" size={15} className="caseCheck" />
+                  <span>{outcome}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </details>
+  )
 }
 
 function Projects() {
@@ -84,6 +155,10 @@ function Projects() {
                     </li>
                   ))}
                 </ul>
+
+                {project.caseStudy && (
+                  <CaseStudyDetails study={project.caseStudy} title={project.title} />
+                )}
 
                 <div className="projectLinks">
                   {/*

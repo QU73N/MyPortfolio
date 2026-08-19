@@ -74,9 +74,9 @@ export const seo = {
    * Feeds the JSON-LD `knowsAbout` array.
    *
    * Deliberately hand-written rather than derived from `data/skills.ts`: that
-   * module imports `TechIcon`, a React component, which this file must stay
-   * clear of. Keep it to the handful of technologies worth claiming to a
-   * crawler — it is not meant to mirror the whole skills grid.
+   * module reaches `data/techMarks`, which is JSX, and this file must stay clear
+   * of anything Node cannot load. Keep it to the handful of technologies worth
+   * claiming to a crawler — it is not meant to mirror the whole skills grid.
    */
   knowsAbout: [
     'React',

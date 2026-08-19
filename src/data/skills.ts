@@ -1,4 +1,4 @@
-import type { TechId } from '../components/TechIcon'
+import type { TechId } from './techMarks'
 
 export type SkillCategory = 'frontend' | 'backend' | 'database' | 'tooling' | 'familiar'
 
@@ -43,18 +43,39 @@ export const skills: readonly Skill[] = [
   { id: 'firebase', name: 'Firebase', category: 'familiar' },
 ] as const
 
+/**
+ * Display order for the filter chips and for the grouped index under the globe.
+ *
+ * The single ordered list of categories. `skillFilters` is derived from it below
+ * rather than written out again, because the previous shape — a hand-maintained
+ * chip array plus a hand-maintained label record — had two places to add a
+ * category and no way to notice you had only done one.
+ */
+export const categoryOrder: readonly SkillCategory[] = [
+  'frontend',
+  'backend',
+  'database',
+  'tooling',
+  'familiar',
+] as const
+
+/** Row label in the index, and chip label in the filter row. One string for both. */
+export const categoryLabel: Record<SkillCategory, string> = {
+  frontend: 'Frontend',
+  backend: 'Backend',
+  database: 'Database',
+  tooling: 'Tooling',
+  familiar: 'Familiar with',
+}
+
 export type SkillFilter = { id: SkillCategory | 'all'; label: string }
 
 export const skillFilters: readonly SkillFilter[] = [
   { id: 'all', label: 'All' },
-  { id: 'frontend', label: 'Frontend' },
-  { id: 'backend', label: 'Backend' },
-  { id: 'database', label: 'Database' },
-  { id: 'tooling', label: 'Tooling' },
-  { id: 'familiar', label: 'Familiar with' },
-] as const
+  ...categoryOrder.map((id) => ({ id, label: categoryLabel[id] })),
+]
 
-/** Short caption under the filter row, so every filtered view still explains itself. */
+/** Short caption under the section heading, so every filtered view explains itself. */
 export const categoryBlurb: Record<SkillCategory | 'all', string> = {
   all: 'The full stack I reach for, grouped by where it lives.',
   frontend: 'Interfaces, state, and everything the user actually touches.',
@@ -62,13 +83,4 @@ export const categoryBlurb: Record<SkillCategory | 'all', string> = {
   database: 'Modelling data and keeping queries honest.',
   tooling: 'Version control, review, and getting work in front of people.',
   familiar: 'Used on real work, still deepening.',
-}
-
-/** Card sub-label, so the unfiltered grid still communicates grouping. */
-export const categoryLabel: Record<SkillCategory, string> = {
-  frontend: 'Frontend',
-  backend: 'Backend',
-  database: 'Database',
-  tooling: 'Tooling',
-  familiar: 'Familiar',
 }

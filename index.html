@@ -100,6 +100,41 @@
     </script>
   </head>
   <body>
+    <!--
+      Netlify Forms detection stub. Not for humans — it renders nothing.
+
+      Netlify registers a form by parsing the *pre-built* HTML at deploy time. The
+      real form is rendered by React (src/components/Contact.tsx), so the build
+      never sees it and submissions would 404 with no form registered. This static
+      copy is what gets found instead.
+
+      Three things must hold or the form silently stops working:
+
+        1. `name` here must equal the `name` on the React <form>, and equal the
+           `form-name` value it posts.
+        2. Every field name here must match a field there. An input the stub does
+           not declare is dropped from the stored submission without an error.
+        3. Form detection has to be enabled in the Netlify UI (Forms > Usage and
+           configuration > Form detection) and the site redeployed afterwards. It
+           is opt-in, and until it is on this markup does nothing at all.
+
+      `data-netlify-honeypot` names the decoy field: Netlify discards any
+      submission that arrives with it filled, which costs nothing and needs no
+      third-party CAPTCHA script.
+    -->
+    <form
+      name="contact"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

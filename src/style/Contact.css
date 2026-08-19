@@ -119,6 +119,242 @@
   background: color-mix(in oklab, var(--accent), white 12%);
 }
 
+/* ── Form ───────────────────────────────────────────────────────────────────
+ * The panel is a centred, centre-aligned flex column. A form is the one thing in
+ * it that must not inherit that: centred labels above centred inputs are hard to
+ * scan and read as a landing page rather than something you fill in. So the
+ * wrapper opts back out to `text-align: left` for its whole subtree.
+ *
+ * Width is matched to `.contactLinks` (34rem) so the form, the link grid, and the
+ * meta row all share one measure and the panel reads as a single column.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+.contactFormWrap {
+  width: 100%;
+  max-width: 34rem;
+  text-align: left;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.formHeading {
+  font-size: var(--step-1);
+  /* Sits tighter to the first field than the flex gap alone would allow — the
+     heading belongs to the fields, not floating equidistant from the lede. */
+  margin-bottom: calc(var(--space-2) * -1);
+}
+
+/* Name and email share a row on anything wide enough for two comfortable
+   fields, then stack. 520px is an existing breakpoint in this codebase; reusing
+   it keeps the documented breakpoint table honest. */
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 520px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A `<p>` element, so the browser's default margin has to go. */
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+}
+
+.formLabel {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.formInput {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.formInput::placeholder {
+  color: var(--text-subtle);
+}
+
+.formInput:hover {
+  border-color: var(--accent-line);
+}
+
+/* `:focus-visible` rather than `:focus` everywhere else on this site, but a text
+   input is the exception: the caret is already showing, so hiding the ring for a
+   mouse user removes a cue with nothing left in its place. */
+.formInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.16);
+}
+
+/*
+ * `:user-invalid`, not `:invalid`. `:invalid` matches a `required` field that is
+ * merely still empty, so every field would be outlined red before the visitor has
+ * typed a character. `:user-invalid` waits until they have actually interacted or
+ * tried to submit — which is the moment the message is useful.
+ */
+.formInput:user-invalid {
+  border-color: rgb(var(--rose-rgb) / 0.6);
+}
+
+.formInput:user-invalid:focus {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgb(var(--rose-rgb) / 0.16);
+}
+
+.formTextarea {
+  /* Vertical only: horizontal resize can break out of the panel. */
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+/* ── Submit row ─────────────────────────────────────────────────────────── */
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-2);
+}
+
+.formActions .btn[disabled] {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+/* The disabled button must not still animate on hover — a control that lifts
+   under the cursor while it is refusing clicks is a lie. */
+.formActions .btn[disabled]:hover {
+  transform: none;
+  background: var(--accent);
+}
+
+.formNote {
+  flex: 1 1 12rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-subtle);
+}
+
+/* ── Error ──────────────────────────────────────────────────────────────── */
+
+.formError {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid rgb(var(--rose-rgb) / 0.35);
+  border-radius: var(--radius-md);
+  background: rgb(var(--rose-rgb) / 0.08);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.formError strong {
+  color: var(--rose);
+}
+
+/* The literal status text. Worth showing rather than hiding: it is the difference
+   between "try again later" and "form detection is off in the Netlify dashboard",
+   and the person reading it is usually the one who can fix it. */
+.formErrorDetail {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+}
+
+/* ── Confirmation ───────────────────────────────────────────────────────────
+ * Replaces the form rather than sitting above it. Leaving a filled-in form on
+ * screen after a successful send invites a duplicate submission, and clearing it
+ * in place is ambiguous — an emptied form looks like one that failed.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+.formSent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid rgb(var(--mint-rgb) / 0.3);
+  border-radius: var(--radius-lg);
+  background: rgb(var(--mint-rgb) / 0.07);
+}
+
+.formSentMark {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: rgb(var(--mint-rgb) / 0.14);
+  color: var(--mint);
+}
+
+.formSentTitle {
+  font-size: var(--step-1);
+}
+
+.formSentCopy {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ── "or email me directly" ─────────────────────────────────────────────────
+ * A centred label with a hairline running out to both edges. Built from the
+ * element's own before/after so it needs no wrapper and no fixed rule width.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+.contactOr {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 34rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.contactOr::before,
+.contactOr::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
 /* ── Link cards ─────────────────────────────────────────────────────────── */
 
 .contactLinks {

@@ -24,7 +24,9 @@
   background: var(--glass);
   box-shadow: var(--shadow-md), var(--ring-inset);
   backdrop-filter: blur(14px);
-  transition:
+  /* Contributed to `.reveal`'s transition list rather than declared as
+     `transition:` — see the note on `.reveal` in utilities.css. */
+  --reveal-extra:
     border-color var(--dur-mid) var(--ease-out),
     box-shadow var(--dur-mid) var(--ease-out);
 }
@@ -166,6 +168,128 @@
   /* margin-top:auto rather than a fixed gap — the row anchors to the card floor. */
   margin-top: auto;
   padding-top: var(--space-4);
+}
+
+/* ── Case study ─────────────────────────────────────────────────────────────
+ * A native <details>. The only styling work is replacing the default marker with
+ * a chevron that reflects the open state, and giving the body enough vertical
+ * rhythm to be read rather than skimmed.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+.caseStudy {
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-4);
+}
+
+.caseToggle {
+  /* The default triangle is removed twice: `list-style` covers Firefox and modern
+     Chromium, the pseudo-element covers older WebKit, which ignores the former.
+     The summary itself keeps its default display — see the note in Projects.tsx. */
+  list-style: none;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.caseToggle::-webkit-details-marker {
+  display: none;
+}
+
+.caseToggleInner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.caseToggle:hover .caseToggleInner {
+  opacity: 0.78;
+}
+
+.caseChevron {
+  flex: none;
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+
+.caseStudy[open] .caseChevron {
+  transform: rotate(180deg);
+}
+
+.caseBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.caseHeading {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  /* Separates each block from the paragraph above without a divider per heading. */
+  margin-top: var(--space-3);
+}
+
+.caseBody > .caseHeading:first-child {
+  margin-top: 0;
+}
+
+.caseText {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.caseDecisions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.caseDecisions li {
+  /* A rule down the left rather than a bullet: these are short essays, and a
+     bullet beside a four-line paragraph stops reading as a list marker. */
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--accent-line);
+}
+
+.caseDecisionTitle {
+  margin-bottom: var(--space-1);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: var(--leading-snug);
+}
+
+.caseOutcomes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.caseOutcomes li {
+  display: flex;
+  align-items: start;
+  gap: var(--space-3);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.caseCheck {
+  flex: none;
+  margin-top: 0.28rem;
+  color: var(--mint);
 }
 
 /* ── Footer ─────────────────────────────────────────────────────────────── */

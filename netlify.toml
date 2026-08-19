@@ -64,7 +64,7 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# Unhashed files in public/ — revalidate so a new résumé or preview card is
+# Unhashed files in public/ — revalidate so a new resume or preview card is
 # picked up without waiting out a long TTL.
 [[headers]]
   for = "/resume.pdf"

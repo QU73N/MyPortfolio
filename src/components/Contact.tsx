@@ -75,10 +75,10 @@ function Contact() {
               className="btn"
               data-variant="secondary"
               download
-              aria-label={`Download ${site.name}'s résumé as a PDF`}
+              aria-label={`Download ${site.name}'s resume as a PDF`}
             >
               <Icon name="download" size={18} className="btnIcon" data-nudge="down" />
-              Download résumé
+              Download resume
             </a>
           )}
 

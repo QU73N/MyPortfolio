@@ -6,7 +6,7 @@
 # src/config/identity.ts — so if you delete the file, set `resumeUrl` to
 # `undefined` too, or the site will offer a download that 404s.
 #
-# Chromium's own print-to-PDF is used rather than a PDF library: the résumé is
+# Chromium's own print-to-PDF is used rather than a PDF library: the resume is
 # already an HTML document with a print stylesheet, and the browser that renders
 # it is the same engine that decides where the page breaks fall.
 #
@@ -50,5 +50,5 @@ printf 'Wrote %s (%s bytes)\n' "$OUT" "$(wc -c <"$OUT")"
 if command -v pdfinfo >/dev/null; then
   pages=$(pdfinfo "$OUT" | awk '/^Pages:/ {print $2}')
   printf 'Pages: %s\n' "$pages"
-  [ "$pages" = "1" ] || echo "warning: résumé spilled onto $pages pages — trim tools/resume.html" >&2
+  [ "$pages" = "1" ] || echo "warning: resume spilled onto $pages pages — trim tools/resume.html" >&2
 fi

@@ -46,7 +46,7 @@ src/
     About.tsx           Bio, local clock, education carousel.
     Skills.tsx          Filterable skills grid.
     Projects.tsx        Project cards in mock browser frames.
-    Contact.tsx         Email + copy button, résumé download, social cards, meta row.
+    Contact.tsx         Email + copy button, resume download, social cards, meta row.
     Footer.tsx
     Icon.tsx            Inline UI icon set (arrows, menu, sun/moon, download, …).
     TechIcon.tsx        Inline technology brand marks for the skills grid.
@@ -204,7 +204,7 @@ The card mirrors `tokens.css` but does **not** read from `src/config`, so if you
 change your name, role, tagline, or URL, edit `tools/og-card.html` and re-run the
 script — it will not update itself.
 
-## Résumé
+## Resume
 
 `public/resume.pdf` is linked from the hero and the contact card, gated on
 `site.resumeUrl` in `src/config/identity.ts`. Its source is `tools/resume.html`,
@@ -214,7 +214,7 @@ a single-column print-stylesheet document; regenerate it with:
 ./tools/build-resume.sh      # needs a Chromium/Chrome binary; pdfinfo checks it stays one page
 ```
 
-The résumé mirrors `identity.ts`, `skills.ts`, `projects.ts`, and `education.ts`
+The resume mirrors `identity.ts`, `skills.ts`, `projects.ts`, and `education.ts`
 by hand rather than importing them — those modules pull in image files and a
 React component that mean nothing in the Node process rendering the PDF. So if
 you change your role, add a project, or add a skill, update `tools/resume.html`
@@ -227,7 +227,7 @@ Hosted on **Netlify**. `netlify.toml` carries the whole configuration — build
 command, publish directory, security headers, and cache policy — so a deploy
 needs no dashboard settings and no environment variables. Assets under `/assets`
 are content-hashed and cached for a year as `immutable`; `index.html` and the
-unhashed files in `public/` revalidate so a new bundle or résumé is picked up at
+unhashed files in `public/` revalidate so a new bundle or resume is picked up at
 once.
 
 `.github/workflows/ci.yml` runs `npm run lint` and `npm run build` (which

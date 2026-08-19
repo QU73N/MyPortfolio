@@ -40,7 +40,7 @@ command -v magick >/dev/null || { echo "ImageMagick (magick) not found; cannot e
 
 # --force-device-scale-factor=1 pins the output to 1200×630 exactly; without it a
 # HiDPI default would double the dimensions. --virtual-time-budget gives the
-# Google Fonts request time to land before the snapshot, the same way the résumé
+# Google Fonts request time to land before the snapshot, the same way the resume
 # build does — otherwise the card can render in a system font.
 "$CHROME" \
   --headless=new \

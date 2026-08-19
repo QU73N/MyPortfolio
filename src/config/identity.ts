@@ -40,12 +40,12 @@ export const site = {
 
   /**
    * Used by the contact card's mailto link, the copy-to-clipboard button, the
-   * `socials` entry below, and the résumé.
+   * `socials` entry below, and the resume.
    */
   email: 'morgadoace3@gmail.com',
 
   /**
-   * Path to the downloadable résumé, or `undefined` to hide every download
+   * Path to the downloadable resume, or `undefined` to hide every download
    * control on the site.
    *
    * Gated the same way `availableForWork` and `project.live` are: the button is

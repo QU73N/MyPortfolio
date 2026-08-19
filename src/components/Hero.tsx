@@ -115,10 +115,10 @@ function Hero() {
                 className="btn"
                 data-variant="secondary"
                 download
-                aria-label={`Download ${site.name}'s résumé as a PDF`}
+                aria-label={`Download ${site.name}'s resume as a PDF`}
               >
                 <Icon name="download" size={18} className="btnIcon" data-nudge="down" />
-                Résumé
+                Resume
               </a>
             )}
             <a href="#contact" className="btn" data-variant="secondary">

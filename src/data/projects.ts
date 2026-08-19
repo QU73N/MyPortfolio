@@ -16,10 +16,7 @@ export type Project = {
   /** One-line hook shown under the title. */
   summary: string
   description: string
-  /**
-   * ⚠️ VERIFY THESE — inferred from the repos, not confirmed. Same for `year`.
-   * Recruiters read these first, so make sure they match what you actually used.
-   */
+  /** Tech-stack pills — the first thing a recruiter reads on the card. */
   tags: readonly string[]
   /** Every format worth shipping, plus the fallback's real intrinsic size. */
   image: ImageSource
@@ -56,7 +53,7 @@ export const projects: readonly Project[] = [
     summary: 'A media library that streams without the account wall.',
     description:
       'A video streaming platform built around fast, high-quality delivery and a media library that stays organised as it grows — deliberately friction-free, with no sign-up required to watch.',
-    tags: ['React', 'Node.js', 'Express', 'Video streaming'],
+    tags: ['React', 'Node.js', 'Express'],
     image: {
       src: streamVaultPng,
       width: 829,

@@ -306,7 +306,36 @@ intercepts the POST, stores the submission, and emails it on.
    the record off that hidden field, not off the form's `name` attribute.
 3. **Form detection must be enabled in the Netlify UI** — Forms → Usage and
    configuration → Form detection — and the site redeployed afterwards. It is
-   opt-in. Until it is on, none of the above does anything.
+   opt-in. Until it is on, none of the above does anything. Note the ordering:
+   enabling the toggle does nothing to the deploy already live, so a build that
+   predates it stays broken until the next push. Flipping the switch and reloading
+   the site is not enough.
+
+**To check whether detection actually ran, read the deployed HTML.** A processed
+build rewrites the stub — it strips `data-netlify` and `data-netlify-honeypot` and
+injects `<input type="hidden" name="form-name" value="contact" />`:
+
+```console
+$ curl -s https://acemorgado.netlify.app/ | grep -A2 '<form'
+<form hidden method='POST' name='contact'><input type='hidden' name='form-name' value='contact' />
+```
+
+If `data-netlify="true"` is still there in production, the build never registered
+the form and every submission will 404 no matter what the dashboard says. That
+makes the deployed page self-diagnosing, and it is a faster answer than reading
+build logs. To test the endpoint without opening a browser:
+
+```console
+$ curl -X POST https://acemorgado.netlify.app/ \
+    -H 'Content-Type: application/x-www-form-urlencoded' \
+    --data-urlencode 'form-name=contact' --data-urlencode 'name=test' \
+    --data-urlencode 'email=you@example.com' --data-urlencode 'subject=test' \
+    --data-urlencode 'message=test' -o /dev/null -w '%{http_code}\n'
+200
+```
+
+A 200 returns Netlify's own "Thank you!" page. Anything else is a real failure —
+check the three conditions above in order.
 
 Then add your address under Forms → Settings → Form notifications to have
 submissions emailed to you.
@@ -395,7 +424,7 @@ in only five places, each for a real structural change:
 | Breakpoint | What changes |
 | --- | --- |
 | 400px | Globe canvas and its labels shrink so the sphere still fits at 320px |
-| 520px | Services CTA button takes the full row instead of sitting beside the copy; contact form's name/email row stacks |
+| 520px | Services CTA button takes the full row instead of sitting beside the copy; contact form's name/email row stacks; the email pill becomes a two-row block so the address is never truncated |
 | 560px | Hero stat strip goes 2-up with the third spanning |
 | 860px | Nav swaps between the mobile sheet and the desktop links |
 | 900px | Project cards and the About panel go side-by-side |

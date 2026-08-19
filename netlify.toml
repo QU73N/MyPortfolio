@@ -8,6 +8,12 @@
   command = "npm run build"
   publish = "dist"
 
+# Pin the build image's Node to match .github/workflows/ci.yml. Vite 8 needs a
+# modern Node (20.19+ / 22.12+); letting Netlify's default float risks CI passing
+# on Node 22 while the deploy fails on an older default. Declared once, here.
+[build.environment]
+  NODE_VERSION = "22"
+
 # ── Security headers ─────────────────────────────────────────────────────────
 #
 # No Content-Security-Policy here on purpose. A meaningful one would have to

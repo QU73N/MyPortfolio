@@ -1,0 +1,226 @@
+/* ── Contact ──────────────────────────────────────────────────────────────── */
+
+.contactPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  overflow: hidden;
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--glass);
+  box-shadow: var(--shadow-lg), var(--ring-inset);
+  backdrop-filter: blur(18px);
+  text-align: center;
+  align-items: center;
+}
+
+/* Accent bloom behind the panel — clipped by the panel's own overflow. */
+.contactGlow {
+  position: absolute;
+  top: -55%;
+  left: 50%;
+  width: min(40rem, 130%);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgb(var(--accent-rgb) / 0.16),
+    transparent 62%
+  );
+  pointer-events: none;
+}
+
+.contactHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 46ch;
+}
+
+.contactHead .eyebrow::after {
+  content: '';
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* ── Email row ──────────────────────────────────────────────────────────────
+ * The address and the copy button sit in one bordered shell so they read as a
+ * single control, but remain two independent, individually focusable targets.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+.contactEmail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1px;
+  width: 100%;
+  max-width: 32rem;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+}
+
+.contactEmailLink {
+  display: inline-flex;
+  flex: 1 1 14rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-full);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.contactEmailLink:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.contactEmailLink svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.contactEmailText {
+  /* Long addresses truncate rather than blow out the pill on a narrow phone. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contactCopy {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--step--1);
+  font-weight: 600;
+  transition: background-color var(--dur-mid) var(--ease-out);
+}
+
+.contactCopy:hover {
+  background: color-mix(in oklab, var(--accent), white 12%);
+}
+
+/* ── Link cards ─────────────────────────────────────────────────────────── */
+
+.contactLinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 34rem;
+  margin: 0;
+}
+
+.contactLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.contactLink:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.contactLinkIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.contactLinkText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.contactLinkText strong {
+  font-size: 0.92rem;
+}
+
+.contactLinkText span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-subtle);
+}
+
+.contactLinkArrow {
+  margin-left: auto;
+  flex: none;
+  color: var(--text-subtle);
+}
+
+/* ── Meta row ───────────────────────────────────────────────────────────── */
+
+.contactMeta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: var(--space-5) var(--space-4);
+  width: 100%;
+  margin: 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.contactMeta dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.contactStatus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--mint);
+  font-weight: 600;
+}
+
+.contactStatusDot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px rgb(var(--mint-rgb) / 0.18);
+}

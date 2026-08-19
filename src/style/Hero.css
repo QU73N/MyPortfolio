@@ -1,0 +1,322 @@
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+
+.hero {
+  /* The nav sits on top of the hero rather than above it, so the top padding
+     has to clear it manually. */
+  padding-top: calc(var(--nav-h) + clamp(2rem, 6vw, 4.5rem));
+  padding-bottom: var(--section-y);
+  overflow: clip;
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  align-items: center;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-width: 40rem;
+}
+
+/* ── Availability pill ──────────────────────────────────────────────────── */
+
+.heroStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.4rem 0.9rem 0.4rem 0.75rem;
+  border: 1px solid rgb(var(--mint-rgb) / 0.32);
+  border-radius: var(--radius-full);
+  background: rgb(var(--mint-rgb) / 0.1);
+  color: var(--mint);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.heroStatusDot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--mint);
+  flex: none;
+}
+
+/* Expanding halo — the pseudo-element keeps the dot itself crisp. */
+.heroStatusDot::after {
+  content: '';
+  position: absolute;
+  inset: -0.3rem;
+  border-radius: 50%;
+  background: var(--mint);
+  opacity: 0.4;
+  animation: statusPulse 2.4s var(--ease-out) infinite;
+}
+
+@keyframes statusPulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.5;
+  }
+  70%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ── Headline ───────────────────────────────────────────────────────────── */
+
+.heroHeading {
+  margin: 0;
+  font-size: var(--step-5);
+  letter-spacing: -0.04em;
+}
+
+.heroDot {
+  color: var(--accent);
+}
+
+.heroRole {
+  display: flex;
+  align-items: center;
+  /* Reserves the tallest line so the typewriter never nudges the layout —
+     this is the difference between CLS 0 and CLS 0.1 on this page. */
+  min-height: 2.4em;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--step-1);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.heroRoleText {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.heroCaret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  background: var(--accent);
+  animation: caretBlink 1s steps(2, start) infinite;
+}
+
+@keyframes caretBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.heroTagline {
+  max-width: 34ch;
+  font-size: var(--step-1);
+  line-height: var(--leading-snug);
+  color: var(--text-muted);
+  text-wrap: balance;
+}
+
+/* ── Actions ────────────────────────────────────────────────────────────── */
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.heroSocials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding-top: var(--space-2);
+}
+
+.heroSocialLink {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.heroSocialLink:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+}
+
+.heroLocation {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: var(--space-2);
+  color: var(--text-subtle);
+  font-size: var(--step--1);
+}
+
+/* ── Portrait ───────────────────────────────────────────────────────────── */
+
+.heroPortrait {
+  position: relative;
+  justify-self: center;
+  width: min(23rem, 100%);
+}
+
+.heroPortraitGlow {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgb(var(--accent-rgb) / 0.42),
+    rgb(var(--accent-deep-rgb) / 0.12) 46%,
+    transparent 72%
+  );
+  filter: blur(38px);
+  z-index: -1;
+}
+
+.heroPortraitFrame {
+  position: relative;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--glass);
+  box-shadow: var(--shadow-lg), var(--ring-inset);
+  backdrop-filter: blur(12px);
+  /* A gentle tilt that straightens on hover — reads as considered rather than
+     decorative, and costs one composited transform. */
+  transform: rotate(-1.6deg);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.heroPortrait:hover .heroPortraitFrame {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.heroImage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 7;
+  object-fit: cover;
+  border-radius: calc(var(--radius-xl) - 0.5rem);
+}
+
+.heroBadge {
+  position: absolute;
+  right: clamp(-0.5rem, -2vw, 0.5rem);
+  bottom: clamp(-1rem, -3vw, -0.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(14px);
+}
+
+.heroBadge strong {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+/* ── Stat strip ─────────────────────────────────────────────────────────── */
+
+.heroStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.heroStat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.2rem;
+}
+
+.heroStatValue {
+  margin: 0;
+  font-size: var(--step-3);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+}
+
+.heroStatLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 559px) {
+  /* Three stats do not fit side by side on a small phone without the labels
+     wrapping to three lines each — two columns with the last spanning full
+     width is far more readable. */
+  .heroStats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5) var(--space-4);
+  }
+
+  .heroStat:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .heroPortrait {
+    width: min(17rem, 82%);
+  }
+
+  .heroBadge {
+    right: -0.75rem;
+  }
+}
+
+@media (min-width: 860px) {
+  .heroInner {
+    /* Copy gets the larger share; the portrait is support, not the subject. */
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .heroPortrait {
+    width: min(26rem, 100%);
+  }
+}
+
+/* Fill the viewport only where there is genuinely room. Forcing 100dvh on a
+   short landscape phone crams the hero and clips the stat strip. */
+@media (min-width: 860px) and (min-height: 720px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100dvh;
+  }
+}

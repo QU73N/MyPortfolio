@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      Every double-brace placeholder below is replaced at build time from
+      src/config/identity.ts by the `site-metadata` plugin in vite.config.ts. Do
+      not paste literal values back in: this file previously spelled the origin
+      out five times, four of which pointed at a domain the site was no longer
+      served from. An unrecognised placeholder fails the build rather than
+      rendering an empty tag.
+    -->
+    <title>{{SITE_TITLE}}</title>
+    <meta name="description" content="{{SITE_DESCRIPTION}}" />
+    <meta name="author" content="{{SITE_NAME}}" />
+    <link rel="canonical" href="{{SITE_URL}}" />
+
+    <!--
+      Theme colour for mobile browser chrome. Two tags, each media-scoped, so the
+      correct one applies at first paint — `useTheme()` rewrites this on toggle,
+      but that only runs after React mounts, which left a light-theme visitor
+      looking at dark chrome for the whole load.
+    -->
+    <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / social previews.
+         The image is committed at public/og.jpg (1200×630, the size Facebook,
+         LinkedIn, Slack, and X all crop from). Regenerate it with
+         ./tools/build-og-card.sh. Absolute URLs are mandatory here — crawlers do
+         not resolve relative paths. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{SITE_URL}}" />
+    <meta property="og:title" content="{{SITE_TITLE}}" />
+    <meta property="og:description" content="{{SITE_TAGLINE}}" />
+    <meta property="og:image" content="{{SITE_OG_IMAGE}}" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{SITE_NAME}}, {{SITE_ROLE}}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="{{SITE_OG_IMAGE}}" />
+
+    <!--
+      Fonts. preconnect to both hosts because the CSS file and the font binaries
+      it references are served from different origins — connecting to only the
+      stylesheet host still leaves a cold handshake for the actual fonts.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    />
+
+    <!--
+      Theme bootstrap. This runs synchronously before first paint, so the correct
+      theme is already on <html> when the browser paints. Deferring this to React
+      would show a flash of dark theme to a light-theme visitor on every load.
+      Kept inline and tiny for exactly that reason — an external file would be a
+      network round trip in front of the first paint.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('ace-theme')
+          var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
+          document.documentElement.dataset.theme =
+            stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark'
+        } catch (error) {
+          // localStorage throws in some private-browsing modes. The dark default
+          // already on <html> is a perfectly good outcome, so swallow it.
+        }
+      })()
+    </script>
+
+    <!-- Structured data. Deliberately omits email so the address lives in exactly
+         one place (src/config/identity.ts) and cannot drift out of sync. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "{{SITE_NAME}}",
+        "url": "{{SITE_URL}}",
+        "image": "{{SITE_OG_IMAGE}}",
+        "jobTitle": "{{SITE_ROLE}}",
+        "description": "{{SITE_DESCRIPTION}}",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "{{SITE_LOCALITY}}",
+          "addressCountry": "{{SITE_COUNTRY}}"
+        },
+        "sameAs": {{SITE_SAME_AS}},
+        "knowsAbout": {{SITE_KNOWS_ABOUT}}
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

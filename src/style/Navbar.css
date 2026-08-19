@@ -1,0 +1,285 @@
+/* ── Navigation ───────────────────────────────────────────────────────────── */
+
+.navShell {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  /* Transparent until scrolled, so the hero reads full-bleed on load. */
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--dur-mid) var(--ease-out),
+    border-color var(--dur-mid) var(--ease-out),
+    box-shadow var(--dur-mid) var(--ease-out);
+}
+
+.navShell[data-scrolled] {
+  background: var(--glass-strong);
+  border-bottom-color: var(--border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  height: var(--nav-h);
+}
+
+/* ── Brand ──────────────────────────────────────────────────────────────── */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.brand:hover {
+  opacity: 0.82;
+}
+
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-accent);
+}
+
+.brandText {
+  font-size: 1.2rem;
+}
+
+.brandText span {
+  color: var(--accent);
+}
+
+/* ── Desktop links ──────────────────────────────────────────────────────── */
+
+.navLinks {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.navLink {
+  position: relative;
+  display: block;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.navLink:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.navLink[data-active] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ── Actions ────────────────────────────────────────────────────────────── */
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  color: var(--text-muted);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.iconButton:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+/* Hidden on desktop; the nav links are visible there instead. */
+.navCta {
+  display: none;
+}
+
+/* ── Progress rail ──────────────────────────────────────────────────────── */
+
+.navProgress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+
+.navShell[data-scrolled] .navProgress {
+  opacity: 1;
+}
+
+.navProgress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(to right, var(--accent-deep), var(--accent));
+  /* scaleX on a composited transform — no layout work per scroll frame. */
+  transform-origin: left;
+  will-change: transform;
+}
+
+/* ── Mobile sheet ───────────────────────────────────────────────────────── */
+
+.navSheet {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--gutter) var(--space-6);
+  background: var(--glass-strong);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(20px) saturate(150%);
+  /* Collapsed by default. clip-path avoids the layout thrash of animating height
+     and keeps the sheet out of the way without display:none, so the open
+     transition can actually run. */
+  transform: translateY(-8px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform var(--dur-mid) var(--ease-out),
+    opacity var(--dur-mid) var(--ease-out),
+    visibility var(--dur-mid) linear;
+}
+
+.navSheet[data-open] {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+}
+
+.navSheetLinks {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.navSheetLinks a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    padding-left var(--dur-fast) var(--ease-out);
+}
+
+.navSheetLinks li:last-child a {
+  border-bottom: 0;
+}
+
+.navSheetLinks a:hover,
+.navSheetLinks a[data-active] {
+  color: var(--accent);
+  padding-left: var(--space-4);
+}
+
+.navSheetLinks a svg {
+  margin-left: auto;
+  color: var(--text-subtle);
+}
+
+.navSheetLinks a[data-active] svg {
+  color: var(--accent);
+}
+
+.navSheetIndex {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  opacity: 0.75;
+}
+
+/* Staggered entrance, keyed off the --i index set in JSX. */
+.navSheet[data-open] .navSheetLinks li {
+  animation: sheetIn var(--dur-mid) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms + 60ms);
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+.navScrim {
+  position: fixed;
+  inset: var(--nav-h) 0 0;
+  z-index: -1;
+  background: rgb(0 0 0 / 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    visibility var(--dur-mid) linear;
+}
+
+.navScrim[data-open] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ── Breakpoint ─────────────────────────────────────────────────────────────
+ * Single switch at 860px: below it the sheet is the navigation, above it the
+ * inline links are. Nothing is ever visible in both modes at once.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+@media (min-width: 860px) {
+  .navLinks,
+  .navCta {
+    display: flex;
+  }
+
+  .navToggle,
+  .navSheet,
+  .navScrim {
+    display: none;
+  }
+}

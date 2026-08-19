@@ -1,0 +1,223 @@
+/* ── Projects ───────────────────────────────────────────────────────────────
+ * One column at every width, with each card going side-by-side above 900px and
+ * alternating which side the screenshot sits on.
+ *
+ * The previous two-column `auto-fit` grid plus a full-width featured card left a
+ * visible hole: with two projects, the featured one spanned both columns and the
+ * second sat alone beside an empty cell. A single column cannot produce an orphan
+ * regardless of how many projects there are, and it gives each one enough room to
+ * be read rather than skimmed.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+.projectsGrid {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.projectCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow: var(--shadow-md), var(--ring-inset);
+  backdrop-filter: blur(14px);
+  transition:
+    border-color var(--dur-mid) var(--ease-out),
+    box-shadow var(--dur-mid) var(--ease-out);
+}
+
+/* Reveal owns opacity/translateY on entry, so the card itself never animates
+   transform on hover — the framed screenshot inside does instead. */
+.projectCard[data-visible]:hover {
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-lg), var(--ring-inset);
+}
+
+/* ── Media ──────────────────────────────────────────────────────────────── */
+
+.projectMedia {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(120% 110% at 50% 0%, rgb(var(--accent-rgb) / 0.12), transparent 68%),
+    var(--surface-2);
+}
+
+.projectFrame {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.projectCard[data-visible]:hover .projectFrame {
+  transform: translateY(-4px) scale(1.015);
+}
+
+.projectChrome {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface-2), var(--bg) 45%);
+}
+
+.chromeDots {
+  display: flex;
+  flex: none;
+  gap: 0.3rem;
+}
+
+.chromeDots i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.chromeUrl {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-subtle);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectImage {
+  display: block;
+  /* `width`/`height` attributes carry the file's real ratio, so `height: auto`
+     reserves the correct box before the bytes land — nothing is cropped and
+     nothing is letterboxed. */
+  width: 100%;
+  height: auto;
+}
+
+.projectYear {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: var(--radius-full);
+  background: rgb(8 8 12 / 0.62);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgb(255 255 255 / 0.9);
+}
+
+/* ── Body ───────────────────────────────────────────────────────────────── */
+
+.projectBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.projectHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.projectTitle {
+  margin: 0;
+  font-size: var(--step-2);
+}
+
+.projectSummary {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: var(--leading-snug);
+}
+
+.projectDescription {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.projectTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+}
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  /* margin-top:auto rather than a fixed gap — the row anchors to the card floor. */
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+
+.projectsFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  text-align: center;
+}
+
+.projectsFooter p {
+  color: var(--text-muted);
+}
+
+/* ── Side-by-side ───────────────────────────────────────────────────────── */
+
+@media (min-width: 900px) {
+  .projectCard {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .projectMedia {
+    padding: var(--space-6);
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .projectBody {
+    justify-content: center;
+    padding: var(--space-6);
+  }
+
+  /* Alternate the screenshot side so a growing list reads as a rhythm rather
+     than a column of identical rows. Explicit grid placement (not `order`) keeps
+     DOM order — and therefore tab and screen-reader order — image-then-text. */
+  .projectCard:nth-child(even) .projectMedia {
+    grid-column: 2;
+    grid-row: 1;
+    border-right: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .projectCard:nth-child(even) .projectBody {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .projectCard[data-featured] .projectTitle {
+    font-size: var(--step-3);
+  }
+}

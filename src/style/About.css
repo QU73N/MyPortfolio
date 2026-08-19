@@ -1,0 +1,261 @@
+/* ── About ────────────────────────────────────────────────────────────────── */
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.aboutCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.aboutLede {
+  font-size: var(--step-1);
+  line-height: var(--leading-snug);
+  color: var(--text);
+}
+
+.aboutBody {
+  max-width: 58ch;
+  color: var(--text-muted);
+}
+
+/* ── Facts ──────────────────────────────────────────────────────────────── */
+
+.aboutFacts {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+}
+
+.aboutFact {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.aboutFact dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+/* ── Clock ──────────────────────────────────────────────────────────────── */
+
+.clockCard {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: fit-content;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+}
+
+.clockCard strong {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* Tabular figures stop the clock from jittering as digits change width. */
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.clockSep {
+  color: var(--accent);
+}
+
+/* ── Interests ──────────────────────────────────────────────────────────── */
+
+.interestBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.interestList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+/* ── Education card stack ───────────────────────────────────────────────────
+ * Absolutely positioned slides inside a fixed-aspect container. The container
+ * owns the height so the stack never collapses when the active card changes.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+.educationPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cardStack {
+  position: relative;
+  /* Reserved space for the offset "next" card peeking out below. */
+  padding-bottom: 1.75rem;
+  aspect-ratio: 4 / 3.4;
+}
+
+.stackCard {
+  position: absolute;
+  inset: 0 0 1.75rem 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transition:
+    transform var(--dur-slow) var(--ease-spring),
+    opacity var(--dur-mid) var(--ease-out);
+}
+
+.stackCard[data-position='active'] {
+  transform: none;
+  opacity: 1;
+  z-index: 3;
+}
+
+.stackCard[data-position='next'] {
+  transform: translateY(1.4rem) scale(0.955);
+  opacity: 1;
+  z-index: 2;
+}
+
+.stackCard[data-position='rest'] {
+  transform: translateY(2.4rem) scale(0.92);
+  opacity: 0;
+  z-index: 1;
+}
+
+.stackImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stackOverlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  /* Opaque enough at the base to hold white text over any photograph. */
+  background: linear-gradient(
+    to top,
+    rgb(6 6 10 / 0.94),
+    rgb(6 6 10 / 0.72) 45%,
+    transparent
+  );
+  color: #fff;
+}
+
+.stackPeriod {
+  align-self: flex-start;
+  padding: 0.2rem 0.6rem;
+  margin-bottom: var(--space-2);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.stackName {
+  margin: 0;
+  font-size: var(--step-2);
+  color: #fff;
+}
+
+.stackFullName {
+  font-size: 0.88rem;
+  color: rgb(255 255 255 / 0.78);
+}
+
+.stackDetail {
+  margin-top: var(--space-2);
+  font-size: 0.8rem;
+  color: rgb(255 255 255 / 0.62);
+}
+
+/* ── Stack controls ─────────────────────────────────────────────────────── */
+
+.stackControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.stackDots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.stackDot {
+  /* 44px hit target via padding, with the visual dot drawn by the background —
+     a 10px tap target is a genuine problem on a phone. */
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background:
+    radial-gradient(
+      circle at center,
+      var(--border-strong) 0 0.3rem,
+      transparent 0.3rem
+    );
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.stackDot:hover {
+  background: radial-gradient(
+    circle at center,
+    var(--accent) 0 0.32rem,
+    transparent 0.32rem
+  );
+}
+
+.stackDot[data-active] {
+  background: radial-gradient(
+    circle at center,
+    var(--accent) 0 0.36rem,
+    transparent 0.36rem
+  );
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (min-width: 900px) {
+  .aboutGrid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .aboutFacts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Sticks while the longer copy column scrolls past. */
+  .educationPanel {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-6));
+  }
+}

@@ -1,0 +1,134 @@
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+
+.footer {
+  position: relative;
+  border-top: 1px solid var(--border);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+}
+
+.footerInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  padding-block: var(--space-7);
+  text-align: center;
+}
+
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.footerTagline {
+  color: var(--text-subtle);
+  font-size: var(--step--1);
+}
+
+/* ── Nav ────────────────────────────────────────────────────────────────── */
+
+.footerNav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+}
+
+.footerNav a {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footerNav a:hover {
+  color: var(--accent);
+}
+
+/* ── Socials ────────────────────────────────────────────────────────────── */
+
+.footerSocials {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.footerSocials a {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.footerSocials a:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+}
+
+/* ── Base row ───────────────────────────────────────────────────────────── */
+
+.footerBase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border);
+  color: var(--text-subtle);
+  font-size: var(--step--1);
+  text-align: center;
+}
+
+.footerTop {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footerTop:hover {
+  color: var(--accent);
+}
+
+/* The shared arrow icon, rotated to point up — one icon, two uses. */
+.footerTopIcon {
+  transform: rotate(-90deg);
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+
+.footerTop:hover .footerTopIcon {
+  transform: rotate(-90deg) translateX(3px);
+}
+
+@media (min-width: 760px) {
+  .footerInner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .footerBrand {
+    align-items: flex-start;
+  }
+
+  .footerBase {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}

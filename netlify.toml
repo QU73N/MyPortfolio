@@ -1,0 +1,73 @@
+# Netlify configuration.
+#
+# The site is a static bundle with no server, no environment variables, and no
+# API routes, so this file only has two jobs: tell Netlify how to build, and set
+# the headers a static host cannot infer on its own.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# ── Security headers ─────────────────────────────────────────────────────────
+#
+# No Content-Security-Policy here on purpose. A meaningful one would have to
+# allow the inline theme-bootstrap script in index.html and the Google Fonts
+# stylesheet, which means either a nonce (impossible on a static host with no
+# request-time rendering) or a hash that has to be regenerated every time that
+# script changes. A CSP nobody maintains drifts into either breaking the site or
+# whitelisting everything, and neither is worth the badge. The headers below are
+# the ones that are correct unconditionally.
+[[headers]]
+  for = "/*"
+
+  [headers.values]
+    # Stop a browser from second-guessing a declared Content-Type, which is the
+    # entry point for turning an uploaded file into executable script.
+    X-Content-Type-Options = "nosniff"
+
+    # Leak only the origin to other sites, never the full path, and nothing at
+    # all when leaving HTTPS.
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # Nothing here uses a camera, a microphone, or a location. Say so explicitly
+    # so an injected iframe cannot ask on the site's behalf.
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+    # This site is never a legitimate frame target.
+    X-Frame-Options = "DENY"
+
+    # Two years, with preload eligibility. Only correct because every asset here
+    # is served from this origin over HTTPS.
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+
+# ── Caching ──────────────────────────────────────────────────────────────────
+#
+# Everything in /assets carries a content hash in its filename, so a changed file
+# is a changed URL and the old one can be cached forever.
+[[headers]]
+  for = "/assets/*"
+
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The document itself must never be cached that way: its only job is to point at
+# the current hashed bundle, and a stale copy pins a visitor to a deleted one.
+[[headers]]
+  for = "/index.html"
+
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Unhashed files in public/ — revalidate so a new résumé or preview card is
+# picked up without waiting out a long TTL.
+[[headers]]
+  for = "/resume.pdf"
+
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/og.jpg"
+
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"

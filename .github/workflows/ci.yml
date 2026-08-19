@@ -1,0 +1,37 @@
+# Typecheck, lint, and build on every push and pull request.
+#
+# `npm run build` already runs `tsc -b` before Vite, so a type error fails here
+# rather than reaching the deploy. Lint runs as a separate step so a lint failure
+# and a type failure are distinguishable at a glance in the checks list.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A second push to the same branch makes the first run's result irrelevant.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # `npm ci` rather than `npm install`: it installs exactly what
+      # package-lock.json pins and fails if the lockfile is out of step with
+      # package.json, which is the whole point of running this in CI.
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npm run build

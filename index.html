@@ -121,9 +121,17 @@
       `data-netlify-honeypot` names the decoy field: Netlify discards any
       submission that arrives with it filled, which costs nothing and needs no
       third-party CAPTCHA script.
+
+      To check whether detection actually ran, fetch the deployed HTML and look at
+      this element. A processed build strips `data-netlify` and injects
+      `<input type="hidden" name="form-name" value="contact" />`. If the attribute
+      is still here in production, the form was never registered and every
+      submission will 404 no matter what the dashboard says — condition 3 above is
+      the usual reason.
     -->
     <form
       name="contact"
+      method="POST"
       data-netlify="true"
       data-netlify-honeypot="bot-field"
       hidden

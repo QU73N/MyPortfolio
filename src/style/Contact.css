@@ -119,6 +119,34 @@
   background: color-mix(in oklab, var(--accent), white 12%);
 }
 
+/*
+ * On a narrow phone the address and a labelled button genuinely do not fit on one
+ * line: 14rem of flex-basis plus roughly 6rem of button against about 17rem of
+ * available pill. Left to `flex-wrap` alone the result was a centred address
+ * sitting above a left-aligned button inside a tall rounded pill — legible, but it
+ * reads as a layout bug rather than a decision.
+ *
+ * So below the existing 520px breakpoint the shell becomes a deliberate two-row
+ * block instead: each row full width, the radius relaxed from a pill to a rounded
+ * rectangle, and the child radii sized so they nest optically inside it
+ * (12px child + 6.4px padding ≈ the 18px parent). The address is never truncated
+ * and the button keeps a full-width tap target.
+ */
+@media (max-width: 520px) {
+  .contactEmail {
+    flex-direction: column;
+    gap: 0.4rem;
+    border-radius: var(--radius-lg);
+  }
+
+  /* The basis has to be reset: in a column it would apply to height. */
+  .contactEmailLink,
+  .contactCopy {
+    flex: 0 0 auto;
+    border-radius: var(--radius-md);
+  }
+}
+
 /* ── Form ───────────────────────────────────────────────────────────────────
  * The panel is a centred, centre-aligned flex column. A form is the one thing in
  * it that must not inherit that: centred labels above centred inputs are hard to

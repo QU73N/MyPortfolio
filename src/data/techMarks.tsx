@@ -28,7 +28,11 @@ import type { ReactNode } from 'react'
 
 export type TechId =
   | 'aws'
+  | 'clerk'
+  | 'coderabbit'
+  | 'csharp'
   | 'express'
+  | 'expo'
   | 'figma'
   | 'firebase'
   | 'git'
@@ -38,6 +42,7 @@ export type TechId =
   | 'javascript'
   | 'mongodb'
   | 'mysql'
+  | 'nativewind'
   | 'node'
   | 'postgres'
   | 'react'
@@ -87,6 +92,12 @@ export const marks: Record<TechId, Mark> = {
   typescript: { color: '#3178C6', art: squareMark('TS') },
   javascript: { color: '#F7DF1E', art: squareMark('JS') },
 
+  // Black wordmark on white in Expo's own branding — treated like Vercel and
+  // GitHub above, whose marks are also dark artwork that would vanish against
+  // this dark surface.
+  expo: { color: '#E8E8ED', art: { mono: 'Exp' } },
+  nativewind: { color: '#38BDF8', art: { mono: 'NW' } },
+
   html: {
     color: '#E34F26',
     art: (
@@ -125,6 +136,9 @@ export const marks: Record<TechId, Mark> = {
       </g>
     ),
   },
+
+  csharp: { color: '#9B4F96', art: { mono: 'C#' } },
+  clerk: { color: '#6C47FF', art: { mono: 'Clk' } },
 
   rest: {
     color: '#A78BFA',
@@ -210,6 +224,7 @@ export const marks: Record<TechId, Mark> = {
   },
 
   aws: { color: '#FF9900', art: { mono: 'aws' } },
+  coderabbit: { color: '#FF6B4A', art: { mono: 'CR' } },
 }
 
 /**

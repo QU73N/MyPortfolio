@@ -20,12 +20,16 @@ export const skills: readonly Skill[] = [
   { id: 'typescript', name: 'TypeScript', category: 'frontend' },
   { id: 'javascript', name: 'JavaScript', category: 'frontend' },
   { id: 'html', name: 'HTML & CSS', category: 'frontend' },
+  { id: 'expo', name: 'Expo', category: 'frontend' },
+  { id: 'nativewind', name: 'NativeWind', category: 'frontend' },
 
   // Backend
   { id: 'node', name: 'Node.js', category: 'backend' },
   { id: 'express', name: 'Express', category: 'backend' },
   { id: 'java', name: 'Java', category: 'backend' },
+  { id: 'csharp', name: 'C#', category: 'backend' },
   { id: 'rest', name: 'REST APIs', category: 'backend' },
+  { id: 'clerk', name: 'Clerk', category: 'backend' },
 
   // Database
   { id: 'postgres', name: 'PostgreSQL', category: 'database' },
@@ -36,6 +40,7 @@ export const skills: readonly Skill[] = [
   { id: 'git', name: 'Git', category: 'tooling' },
   { id: 'github', name: 'GitHub', category: 'tooling' },
   { id: 'vercel', name: 'Vercel', category: 'tooling' },
+  { id: 'coderabbit', name: 'CodeRabbit', category: 'tooling' },
 
   // Familiar with
   { id: 'figma', name: 'Figma', category: 'familiar' },
